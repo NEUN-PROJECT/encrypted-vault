@@ -43,7 +43,12 @@ winresource = "0.1"
 notify = { version = "8", default-features = false }
 rfd = "0.18"
 open = "5"
+
+[target.'cfg(all(target_os = "linux", not(target_os = "android")))'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+
+[target.'cfg(all(target_os = "windows", not(target_os = "android")))'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "android-game-activity"] }
