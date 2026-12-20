@@ -26,9 +26,6 @@ ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern
 
-[Languages]
-Name: "english"; MessagesFile: "compiler:Languages\English.isl"
-
 [Tasks]
 Name: "desktopicon"; Description: "Buat pintasan di Desktop"; GroupDescription: "Pintasan:"; Flags: unchecked
 
