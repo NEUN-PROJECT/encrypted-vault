@@ -1,6 +1,6 @@
 # NEUN Vault
 
-Brankas file terenkripsi, **Rust murni**, UI native (egui/eframe 0.38, edisi Rust 2024).
+Brankas file terenkripsi
 Satu codebase menghasilkan aplikasi untuk **Windows, Linux, dan Android**.
 
 - Kripto: Argon2id → key wrapping, XChaCha20-Poly1305 mode stream per chunk 64 KiB, sub-key BLAKE3. Rahasia di-zeroize.
