@@ -10,7 +10,7 @@ VERSION="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
 export VERSION_NAME="$VERSION"
 
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
+command -v cargo-ndk >/dev/null || cargo install cargo-ndk
 
 echo ">> Kompilasi library Rust (.so)"
 JNI=android/app/src/main/jniLibs
