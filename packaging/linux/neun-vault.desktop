@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NEUN Vault
+GenericName=Brankas file terenkripsi
+Comment=Brankas file terenkripsi, offline-first
+Exec=neun-vault
+Icon=neun-vault
+Terminal=false
+Categories=Utility;Security;
+Keywords=enkripsi;brankas;vault;aman;
+StartupWMClass=neun-vault

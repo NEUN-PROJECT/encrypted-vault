@@ -1,0 +1,65 @@
+[package]
+name = "neun-vault"
+version = "0.2.0"
+edition = "2024"
+description = "NEUN Vault - brankas file terenkripsi lintas platform (Windows, Linux, Android), sinkron lewat folder sinkron"
+license = "MIT"
+
+[lib]
+name = "neun_vault"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "neun-vault"
+path = "src/main.rs"
+
+[dependencies]
+egui-phosphor = "0.15"
+chacha20poly1305 = { version = "0.10", features = ["stream"] }
+argon2 = "0.5"
+blake3 = "1"
+zeroize = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+dirs = "7"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+notify = { version = "8", default-features = false }
+rfd = "0.18"
+open = "5"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "android-game-activity"] }
+android-activity = { version = "0.6", features = ["game-activity"] }
+jni = "0.21"
+
+[package.metadata.deb]
+name = "neun-vault"
+maintainer = "NEUN Vault <noreply@example.com>"
+section = "utils"
+priority = "optional"
+depends = "$auto, libxkbcommon0, libgl1"
+recommends = "xdg-desktop-portal"
+extended-description = "Brankas file terenkripsi (Argon2id + XChaCha20-Poly1305). Offline-first; sinkronisasi lewat folder Syncthing/Drive/OneDrive/Dropbox."
+assets = [
+  ["target/release/neun-vault", "usr/bin/", "755"],
+  ["packaging/linux/neun-vault.desktop", "usr/share/applications/", "644"],
+  ["assets/icon.png", "usr/share/icons/hicolor/256x256/apps/neun-vault.png", "644"],
+]

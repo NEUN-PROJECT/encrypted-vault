@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.neun.vault'
+    compileSdk (project.property('neun.compileSdk') as int)
+
+    defaultConfig {
+        applicationId 'com.neun.vault'
+        minSdk 26
+        targetSdk (project.property('neun.targetSdk') as int)
+        versionCode (System.getenv('VERSION_CODE') ?: '1') as int
+        versionName (System.getenv('VERSION_NAME') ?: '0.2.0')
+    }
+
+    // Penandatanganan release dari variabel lingkungan (di CI: dari GitHub Secrets).
+    def ksPath = System.getenv('KEYSTORE_PATH')
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) { signingConfig signingConfigs.release }
+        }
+    }
+
+    // .so hasil `cargo ndk` ditaruh di app/src/main/jniLibs/<abi>/libneun_vault.so
+    sourceSets.main.jniLibs.srcDirs = ['src/main/jniLibs']
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging = false } }
+}
+
+dependencies {
+    // Versi harus cocok dengan glue C++ GameActivity yang dibundel android-activity 0.6.
+    implementation 'androidx.games:games-activity:2.0.2'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
