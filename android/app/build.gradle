@@ -10,8 +10,8 @@ android {
         applicationId 'com.neun.vault'
         minSdk 26
         targetSdk ((project.findProperty('neun.targetSdk') ?: 36) as int)
-        versionCode (System.getenv('VERSION_CODE') ?: '1') as int
-        versionName (System.getenv('VERSION_NAME') ?: '0.2.0')
+        versionCode System.getenv('VERSION_CODE') != null ? System.getenv('VERSION_CODE').toInteger() : 1
+        versionName System.getenv('VERSION_NAME') != null ? System.getenv('VERSION_NAME') : '0.2.0'
     }
 
     // Penandatanganan release dari variabel lingkungan (di CI: dari GitHub Secrets).
