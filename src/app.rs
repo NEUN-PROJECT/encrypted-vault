@@ -214,6 +214,12 @@ impl App {
         if cfg.location.is_none() && Vault::exists(StdFs::new(&root).as_ref()) {
             cfg.location = Some(Location::Path { path: root.display().to_string() });
             cfg.save(&root);
+        } else if cfg.location.is_none() {
+            // Pertama kali dijalankan: buat folder sinkron default secara otomatis
+            // agar semua perangkat (Android, Linux, Desktop) bisa menunjuk ke folder yang sama.
+            let sync_folder = crate::local::default_sync_folder();
+            cfg.location = Some(Location::Path { path: sync_folder.display().to_string() });
+            cfg.save(&root);
         }
         let (tx, rx) = mpsc::channel();
         let mut app = App {

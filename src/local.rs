@@ -44,6 +44,18 @@ pub fn default_root() -> PathBuf {
     dirs::data_local_dir().unwrap_or_else(|| PathBuf::from(".")).join("NeunVault")
 }
 
+/// Folder sinkron default yang dibuat otomatis saat pertama kali dijalankan.
+/// Path: Dokumen/NeunVault Sync (Windows/Linux) atau files/NeunVault Sync (Android).
+/// Pengguna kemudian mengarahkan layanan sinkron (Syncthing/Drive/OneDrive/Dropbox)
+/// ke folder ini agar semua perangkat melihat vault yang sama.
+pub fn default_sync_folder() -> PathBuf {
+    let base = dirs::document_dir()
+        .unwrap_or_else(|| dirs::data_local_dir().unwrap_or_else(|| PathBuf::from(".")));
+    let p = base.join("NeunVault Sync");
+    let _ = fs::create_dir_all(&p);
+    p
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct DeviceInfo {
     pub id: String,
