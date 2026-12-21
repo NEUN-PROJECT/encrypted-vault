@@ -6,6 +6,7 @@ pub mod crypto;
 pub mod jobs;
 pub mod local;
 pub mod model;
+pub mod network;
 pub mod platform;
 pub mod storage;
 pub mod sync;

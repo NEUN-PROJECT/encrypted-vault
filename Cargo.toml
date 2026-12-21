@@ -25,6 +25,7 @@ uuid = { version = "1", features = ["v4"] }
 dirs = "7"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+tokio = { version = "1", features = ["full"] }
 
 [profile.dev.package."*"]
 opt-level = 3

@@ -1079,6 +1079,23 @@ impl App {
                     )
                     .on_hover_text("File yang dibuka didekripsi sementara. Dihapus saat brankas dikunci atau aplikasi ditutup.");
                 }
+                if let Some(ns) = &self.network_state {
+                    if ns.is_connected() {
+                        let pc = ns.peer_count();
+                        let syncing = if ns.is_syncing() { " (sinkron)" } else { "" };
+                        ui.label(
+                            RichText::new(format!("{}  {} teman{syncing}", ph::LINK, pc))
+                                .size(12.0)
+                                .color(theme::ACCENT),
+                        );
+                    } else if self.settings.network_enabled {
+                        ui.label(
+                            RichText::new(format!("{}  jaringan: terputus", ph::LINK_BREAK))
+                                .size(12.0)
+                                .color(theme::TEXT_MUTE),
+                        );
+                    }
+                }
                 for j in self.jobs.iter().rev() {
                     if ui.small_button(ph::X).on_hover_text("Batalkan").clicked() {
                         actions.push(Action::CancelJob(j.id));

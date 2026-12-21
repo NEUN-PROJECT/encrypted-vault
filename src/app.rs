@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::jobs::{self, Event, Notifier, Progress};
 use crate::local::{Config, LocalCtx, Location};
+use crate::network::{NetworkConfig, NetworkState, NetworkSync};
 use crate::platform::{self, PickEvent};
 use crate::storage::{SharedStorage, StdFs};
 use crate::theme;
@@ -27,11 +28,13 @@ pub struct Settings {
     pub auto_lock_minutes: u32,
     pub grid_view: bool,
     pub show_details: bool,
+    pub network_enabled: bool,
+    pub network_relay: String,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { auto_lock_minutes: 10, grid_view: false, show_details: true }
+        Settings { auto_lock_minutes: 10, grid_view: false, show_details: true, network_enabled: true, network_relay: String::new() }
     }
 }
 
@@ -195,6 +198,10 @@ pub struct App {
     pub need_refresh: Option<Instant>,
     pub was_focused: bool,
 
+    // sinkronisasi jaringan
+    pub network: Option<NetworkSync>,
+    pub network_state: Option<Arc<NetworkState>>,
+
     pub last_activity: Instant,
     pub allow_close: bool,
 }
@@ -266,6 +273,8 @@ impl App {
             watcher: None,
             need_refresh: None,
             was_focused: true,
+            network: None,
+            network_state: None,
             last_activity: Instant::now(),
             allow_close: false,
         };
@@ -388,6 +397,32 @@ impl App {
                 self.fwd.clear();
                 self.selected.clear();
                 self.select_mode = false;
+
+                // Mulai sinkronisasi jaringan saat brankas dibuka.
+                if let Some(_vault) = &self.vault {
+                    let vault_root = self.location.as_ref().and_then(|loc| match loc {
+                        crate::local::Location::Path { path } => Some(PathBuf::from(path.clone())),
+                        _ => None,
+                    }).unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
+                    let device_id = self.local.device.id.clone();
+                    let device_name = self.local.device.name.clone();
+                    let relay = self.settings.network_relay.clone();
+                    let enabled = self.settings.network_enabled;
+
+                    let config = NetworkConfig {
+                        relay_addr: if relay.is_empty() { "relay.neun-vault.io:42424".to_string() } else { relay },
+                        device_id,
+                        device_name,
+                        enabled,
+                        vault_root,
+                    };
+                    let state = Arc::new(NetworkState::new(config));
+                    let mut net = NetworkSync::new();
+                    net.start(state.clone());
+                    self.network_state = Some(state.clone());
+                    self.network = Some(net);
+                }
+
                 self.toast(
                     ToastKind::Ok,
                     if self.auth_is_create { "Brankas dibuat. Semua file kini terenkripsi." } else { "Brankas terbuka." },
@@ -480,6 +515,12 @@ impl App {
     }
 
     pub fn finish_lock(&mut self, then: AfterLock) {
+        // Hentikan sinkronisasi jaringan saat brankas dikunci.
+        if let Some(mut net) = self.network.take() {
+            net.stop();
+        }
+        self.network_state = None;
+
         if let Some(v) = self.vault.as_mut() {
             let _ = v.save();
         }

@@ -218,6 +218,25 @@ impl App {
                             .color(theme::TEXT_MUTE),
                     );
                     ui.add_space(10.0);
+                    ui.label(RichText::new("Sinkronisasi jaringan (lintas jaringan)").size(12.5).color(theme::TEXT_DIM));
+                    ui.horizontal(|ui| {
+                        ui.checkbox(&mut self.settings.network_enabled, "Aktifkan sinkronisasi jaringan");
+                        ui.label(RichText::new("Menggunakan relay terenkripsi (E2E)").size(11.5).color(theme::TEXT_MUTE));
+                    });
+                    if self.settings.network_enabled {
+                        ui.horizontal(|ui| {
+                            ui.label(RichText::new("Alamat relay").size(12.5));
+                            egui::TextEdit::singleline(&mut self.settings.network_relay)
+                                .hint_text("relay.neun-vault.io:42424")
+                                .show(ui);
+                        });
+                        ui.label(
+                            RichText::new("Semua data sudah terenkripsi sebelum dikirim; relay tidak bisa membaca isi.")
+                                .size(11.5)
+                                .color(theme::TEXT_MUTE),
+                        );
+                    }
+                    ui.add_space(12.0);
                     if ui.add(egui::Button::new(format!("{}  Ganti password utama…", ph::KEY))).clicked() {
                         close = true;
                         self.dialog = Some(Dialog::ChangePassword {
