@@ -9,11 +9,9 @@ import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.view.WindowManager;
 
-import androidx.games.activity.GameActivity;
-
 import java.util.ArrayList;
 
-public class MainActivity extends GameActivity {
+public class MainActivity extends android.app.NativeActivity {
     static final int REQ_VAULT_TREE = 1;
     static final int REQ_EXPORT_TREE = 2;
     static final int REQ_DOCUMENTS = 10;
