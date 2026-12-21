@@ -52,7 +52,7 @@ eframe = { version = "0.38", default-features = false, features = ["glow", "defa
 
 [target.'cfg(target_os = "android")'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
-android-activity = { version = "0.6" }
+android-activity = { version = "0.6", features = ["native-activity"] }
 jni = "0.21"
 
 [package.metadata.deb]
