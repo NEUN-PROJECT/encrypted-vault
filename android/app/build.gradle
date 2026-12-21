@@ -40,6 +40,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    buildFeatures {
+        prefab true
+    }
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
@@ -52,8 +55,7 @@ configurations.all {
 }
 
 dependencies {
-    // Versi harus cocok dengan glue C++ GameActivity yang dibundel android-activity 0.6.
-    implementation 'androidx.games:games-activity:2.0.2'
+    implementation 'androidx.games:games-activity:4.4.2'
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.appcompat:appcompat:1.7.0'
 }
