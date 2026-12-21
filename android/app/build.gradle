@@ -43,6 +43,14 @@ android {
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
 dependencies {
     // Versi harus cocok dengan glue C++ GameActivity yang dibundel android-activity 0.6.
     implementation 'androidx.games:games-activity:2.0.2'
