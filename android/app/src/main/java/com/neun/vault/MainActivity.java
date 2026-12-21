@@ -9,7 +9,7 @@ import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.view.WindowManager;
 
-import com.google.androidgamesdk.GameActivity;
+import androidx.games.activity.GameActivity;
 
 import java.util.ArrayList;
 
