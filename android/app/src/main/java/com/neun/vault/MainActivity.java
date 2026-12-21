@@ -1,5 +1,6 @@
 package com.neun.vault;
 
+import android.app.NativeActivity;
 import android.content.ClipData;
 import android.content.Intent;
 import android.database.Cursor;
@@ -7,19 +8,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
-import android.view.WindowManager;
-
 import java.util.ArrayList;
 
-public class MainActivity extends android.app.NativeActivity {
+public class MainActivity extends NativeActivity {
     static final int REQ_VAULT_TREE = 1;
     static final int REQ_EXPORT_TREE = 2;
     static final int REQ_DOCUMENTS = 10;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Blokir screenshot dan pratinjau di daftar aplikasi terbaru.
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         super.onCreate(savedInstanceState);
     }
 
@@ -37,7 +34,6 @@ public class MainActivity extends android.app.NativeActivity {
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
-        super.onActivityResult(req, res, data);
         if (res != RESULT_OK || data == null) return;
         if (req == REQ_VAULT_TREE || req == REQ_EXPORT_TREE) {
             Uri u = data.getData();

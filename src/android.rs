@@ -66,6 +66,14 @@ pub fn init(app: &AndroidApp) {
         let g = env.new_global_ref(&cls).expect("global ref");
         let _ = CLASS.set(g);
         let _ = env.call_static_method(&cls, "init", "(Landroid/app/Activity;)V", &[JValue::Object(&activity)]);
+
+        // Blokir screenshot dan pratinjau di daftar aplikasi terbaru (FLAG_SECURE).
+        let win_cls = env.find_class("android/app/NativeActivity").expect("kelas NativeActivity");
+        let get_window = env.get_method_id(&win_cls, "getWindow", "()Landroid/view/Window;").expect("metode getWindow");
+        let window = env.call_method(&activity, get_window, &[]).expect("panggil getWindow").l().expect("objek Window");
+        let w_cls = env.find_class("android/view/Window").expect("kelas Window");
+        let set_flags = env.get_method_id(&w_cls, "setFlags", "(II)V").expect("metode setFlags");
+        let _ = env.call_method(&window, set_flags, &[JValue::Int(1024), JValue::Int(1024)]); // FLAG_SECURE = 1024
         for (name, setter) in [("filesDir", 0), ("cacheDir", 1)] {
             if let Ok(v) = env.call_static_method(&cls, name, "()Ljava/lang/String;", &[]) {
                 if let Ok(o) = v.l() {
