@@ -61,27 +61,6 @@ Secrets untuk penandatanganan APK (Settings → Secrets and variables → Action
 (`base64 -w0 neun-release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
 Tanpa secret itu APK dibuat **tanpa tanda tangan** (CI memberi peringatan). Tag `v*` otomatis membuat GitHub Release.
 
-## Keamanan: batasan yang perlu Anda tahu
-
-- Folder brankas tidak berisi plaintext: nama file/folder, struktur, nama perangkat, dan isi semuanya terenkripsi; nama file di disk berupa ID acak. Yang **terlihat** oleh layanan sinkron: ukuran dan waktu ubah file, jumlah file, jumlah dan ukuran log tiap perangkat, serta ID acak perangkat.
-- File yang Anda **buka** didekripsi ke folder lokal perangkat (bukan folder brankas) dan dihapus saat brankas dikunci/aplikasi keluar. Penimpaan sebelum hapus hanya upaya terbaik (tidak menjamin pada SSD/flash).
-- Menghapus file di brankas = tombstone; blob lama dibuang oleh GC setelah masa tenggang (1 hari untuk blob tergantikan, 7 hari untuk blob yatim) dan hanya bila semua log terbaca utuh. Blob terenkripsi sehingga tetap aman selama itu.
-- Mengganti password hanya menulis ulang `vault.hdr`. Perangkat lain yang masih terbuka tetap berjalan; saat dibuka ulang ia membutuhkan password baru. Jangan ganti password di dua perangkat bersamaan.
-- Pelaku yang dapat menulis ke folder sinkron bisa menghapus/memotong log atau memulihkan versi lama (tidak bisa membaca/memalsukan isi). Itu yang dideteksi sebagai peringatan rollback/log hilang, bukan dicegah.
-- Android: `FLAG_SECURE` (tanpa screenshot/pratinjau Recent), kunci otomatis saat ke background, `allowBackup=false`, tanpa izin internet. Saat Anda membuka file di aplikasi lain, brankas baru dikunci setelah Anda kembali ke NEUN Vault, dan salinan sementara bisa dibaca aplikasi penampil itu.
-
-## Status pengujian (jujur)
-
-Diuji otomatis (`cargo test`, 31 tes, lulus di Linux): kripto, Storage, merge/log/kompaksi, penggabungan dua perangkat offline,
-konflik edit isi, hapus vs ubah, log parsial/terpotong/sampah, blob belum tiba, rollback, migrasi v1→v2, GC, tidak ada plaintext di folder brankas,
-alur impor→ekspor→buka lewat `Storage`.
-
-**Belum diuji di lingkungan pengembangan ini** — wajib diuji manual sebelum dipakai untuk data penting (langkah di [`docs/UJI-MANUAL.md`](docs/UJI-MANUAL.md)):
-
-- Build Windows asli (MSVC), installer Inno Setup, ikon; hanya di-*type-check* untuk target `x86_64-pc-windows-gnu`.
-- AppImage/.deb dan build aarch64 (hanya lewat CI).
-- **Seluruh Android**: kode Rust Android hanya lolos `cargo check --target aarch64-linux-android`; kelas Java, Gradle, manifest, FileProvider,
-  `SafStorage` (JNI/SAF), pemilih dokumen, keyboard layar, tombol kembali, dan kunci otomatis **belum pernah dijalankan/dikompilasi**.
   Kompatibilitas versi `games-activity` (2.0.2) dengan `android-activity` 0.6 dan versi AGP/Gradle/SDK perlu diverifikasi saat CI pertama.
 - Perilaku provider cloud tertentu lewat SAF (Google Drive/OneDrive di Android) — beberapa provider tidak mendukung rename/penulisan `wt`.
   Rekomendasi paling aman di Android: Syncthing atau folder penyimpanan lokal yang disinkronkan.
