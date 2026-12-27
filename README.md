@@ -45,23 +45,3 @@ export KEYSTORE_PATH=$PWD/neun-release.jks KEYSTORE_PASSWORD=… KEY_ALIAS=neun 
 scripts/build-android.sh
 ```
 
-## CI (GitHub Actions)
-
-`.github/workflows/build.yml` menjalankan `cargo test` di Linux dan Windows, lalu membangun dan mengunggah artifact:
-
-| Artifact | Isi |
-|---|---|
-| `windows-x64` | `neun-vault-*-windows-x64.exe`, `*-portable.zip`, `neun-vault-setup-*.exe` |
-| `linux-x86_64` | binary tunggal |
-| `linux-appimage-deb` | `NEUN-Vault-*-x86_64.AppImage`, `.deb` |
-| `linux-aarch64` | binary tunggal ARM64 |
-| `android-apk` | APK release |
-
-Secrets untuk penandatanganan APK (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64`
-(`base64 -w0 neun-release.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
-Tanpa secret itu APK dibuat **tanpa tanda tangan** (CI memberi peringatan). Tag `v*` otomatis membuat GitHub Release.
-
-  Kompatibilitas versi `games-activity` (2.0.2) dengan `android-activity` 0.6 dan versi AGP/Gradle/SDK perlu diverifikasi saat CI pertama.
-- Perilaku provider cloud tertentu lewat SAF (Google Drive/OneDrive di Android) — beberapa provider tidak mendukung rename/penulisan `wt`.
-  Rekomendasi paling aman di Android: Syncthing atau folder penyimpanan lokal yang disinkronkan.
-- Waktu Argon2id (64 MiB) di perangkat Android menengah: aplikasi mengukur dan memberi tahu bila >4 detik, tetapi parameter tidak diturunkan (agar brankas kompatibel lintas perangkat).
