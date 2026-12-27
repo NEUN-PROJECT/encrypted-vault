@@ -1,10 +1,9 @@
 
-### Linux
-```bash
+ Linux
+
 sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libgl1-mesa-dev libx11-dev
 cargo test
-scripts/build-linux.sh        # binary + AppImage + .deb di dist/   (TARGET=aarch64-unknown-linux-gnu untuk ARM)
-```
+scripts/build-linux.sh       
 
 ### Windows (PowerShell)
 Pasang Rust (`x86_64-pc-windows-msvc`), Visual Studio Build Tools (beban kerja C++), dan [Inno Setup 6](https://jrsoftware.org/isinfo.php).
