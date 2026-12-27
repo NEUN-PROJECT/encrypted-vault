@@ -1,5 +1,5 @@
 
- Linux
+Linux
 
 sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libgl1-mesa-dev libx11-dev
 cargo test
@@ -33,14 +33,4 @@ scripts/build-android.sh        # Windows: .\scripts\build-android.ps1
 ```
 Hasil: `dist/neun-vault-<versi>-android[-unsigned].apk`. minSdk 26; targetSdk/compileSdk diatur di `android/gradle.properties`
 (`neun.targetSdk`) — sesuaikan dengan API terbaru saat Anda membangun.
-
-#### Membuat keystore (tanda tangan APK)
-```bash
-scripts/make-keystore.sh neun-release.jks
-```
-Simpan `.jks` dan password di tempat aman (hilang = tidak bisa merilis pembaruan dengan kunci yang sama). Untuk build lokal bertanda tangan:
-```bash
-export KEYSTORE_PATH=$PWD/neun-release.jks KEYSTORE_PASSWORD=… KEY_ALIAS=neun KEY_PASSWORD=…
-scripts/build-android.sh
-```
 
