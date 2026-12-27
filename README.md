@@ -5,14 +5,14 @@ sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libg
 cargo test
 scripts/build-linux.sh       
 
-### Windows (PowerShell)
+Windows (PowerShell)
 Pasang Rust (`x86_64-pc-windows-msvc`), Visual Studio Build Tools (beban kerja C++), dan [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 ```powershell
 cargo test
 .\scripts\build-windows.ps1   # dist\neun-vault-*.exe, *-portable.zip, neun-vault-setup-*.exe
 ```
 
-### Android (APK)
+Android (APK)
 Alur build memakai **cargo-ndk + Gradle**, bukan cargo-apk/xbuild. Alasannya: Storage Access Framework dan FileProvider butuh
 kelas Java kecil (`SafBridge`, `MainActivity`, ±250 baris) dan `onActivityResult`; cargo-apk tidak mengompilasi Java.
 Semua logika tetap di Rust.
