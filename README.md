@@ -26,11 +26,3 @@ Prasyarat:
    export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018
    ```
 4. Rust + `cargo install cargo-ndk --locked`; Gradle 8.11+ (atau jalankan `gradle wrapper` di folder `android/` sekali).
-
-Build:
-```bash
-scripts/build-android.sh        # Windows: .\scripts\build-android.ps1
-```
-Hasil: `dist/neun-vault-<versi>-android[-unsigned].apk`. minSdk 26; targetSdk/compileSdk diatur di `android/gradle.properties`
-(`neun.targetSdk`) — sesuaikan dengan API terbaru saat Anda membangun.
-
